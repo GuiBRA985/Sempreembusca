@@ -1,0 +1,23 @@
+SEMPRE EM BUSCA — DEMONSTRAÇÃO
+
+Arquivos:
+- index.html
+- style.css
+
+Como abrir:
+1. Coloque os dois arquivos na mesma pasta.
+2. Abra index.html no navegador.
+
+Para alterar um produto:
+- Abra index.html.
+- Procure pelo nome do produto.
+- Troque nome, descrição, preço e o href="#" pelo link de afiliada.
+
+Exemplo:
+<a href="LINK-DE-AFILIADA-AQUI" class="btn-oferta" target="_blank" rel="noopener noreferrer">Ver oferta</a>
+
+Instagram configurado:
+https://www.instagram.com/carolccoppi?igsi=ODJlbnFodGpvYjAz
+
+Observação:
+Os produtos e preços atuais são apenas demonstrativos.
