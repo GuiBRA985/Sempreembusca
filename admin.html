@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Sempre em Busca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="setupWarning" class="setup-warning hidden">Preencha <strong>config.js</strong> com a URL e a chave pública do Supabase.</div>
+
+  <main class="admin-shell">
+    <section id="loginView" class="login-card">
+      <div class="brand">Sempre em Busca</div>
+      <h1>Administração</h1>
+      <p>Entre para gerenciar produtos e categorias.</p>
+      <form id="loginForm">
+        <label>E-mail<input id="loginEmail" type="email" autocomplete="email" required></label>
+        <label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="button primary" type="submit">Entrar</button>
+        <div id="loginMessage" class="message"></div>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <header class="admin-header">
+        <div>
+          <div class="brand">Sempre em Busca</div>
+          <h1>Painel administrativo</h1>
+        </div>
+        <div class="header-actions">
+          <a class="button secondary" href="index.html" target="_blank">Ver site</a>
+          <button id="logoutBtn" class="button ghost">Sair</button>
+        </div>
+      </header>
+
+      <div id="globalMessage" class="message"></div>
+
+      <div class="stats">
+        <div class="stat"><span>Produtos</span><strong id="statProducts">0</strong></div>
+        <div class="stat"><span>Ativos</span><strong id="statActive">0</strong></div>
+        <div class="stat"><span>Destaques</span><strong id="statFeatured">0</strong></div>
+        <div class="stat"><span>Categorias</span><strong id="statCategories">0</strong></div>
+      </div>
+
+      <div class="admin-grid">
+        <section class="panel products-panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">CATÁLOGO</span><h2>Produtos</h2></div>
+            <button id="newProductBtn" class="button primary">+ Novo produto</button>
+          </div>
+          <div class="toolbar">
+            <input id="productSearch" type="search" placeholder="Buscar produto...">
+            <select id="productCategoryFilter"><option value="all">Todas as categorias</option></select>
+          </div>
+          <div id="productList" class="product-list"></div>
+        </section>
+
+        <aside class="panel categories-panel">
+          <div class="panel-head"><div><span class="eyebrow">ORGANIZAÇÃO</span><h2>Categorias</h2></div></div>
+          <form id="categoryForm" class="inline-form">
+            <input id="categoryName" type="text" maxlength="60" placeholder="Nova categoria" required>
+            <button class="button primary" type="submit">Adicionar</button>
+          </form>
+          <div id="categoryList" class="category-list"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="productDialog">
+    <form id="productForm" method="dialog" class="modal-form">
+      <div class="modal-head">
+        <div><span class="eyebrow">PRODUTO</span><h2 id="productModalTitle">Novo produto</h2></div>
+        <button type="button" class="icon-button" id="closeProductDialog">×</button>
+      </div>
+      <input id="productId" type="hidden">
+      <div class="form-grid">
+        <label class="span-2">Nome do produto<input id="productName" type="text" maxlength="140" required></label>
+        <label class="span-2">Link de afiliada<input id="productLink" type="url" placeholder="https://..." required></label>
+        <label>Preço (R$)<input id="productPrice" type="number" min="0" step="0.01" placeholder="199.90"></label>
+        <label>Categoria<select id="productCategory" required></select></label>
+        <label class="span-2">URL da imagem<input id="productImage" type="url" placeholder="https://..."></label>
+        <label class="span-2">Descrição<textarea id="productDescription" maxlength="300" rows="4" placeholder="Descrição curta do achado"></textarea></label>
+        <label>Ordem<input id="productSort" type="number" value="0" step="1"></label>
+        <div class="toggles">
+          <label class="check"><input id="productActive" type="checkbox" checked> Produto ativo</label>
+          <label class="check"><input id="productFeatured" type="checkbox"> Destaque</label>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelProductBtn" class="button secondary">Cancelar</button>
+        <button type="submit" class="button primary">Salvar produto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="categoryDialog">
+    <form id="editCategoryForm" method="dialog" class="modal-form small">
+      <div class="modal-head"><h2>Editar categoria</h2><button type="button" class="icon-button" id="closeCategoryDialog">×</button></div>
+      <input id="editCategoryId" type="hidden">
+      <label>Nome<input id="editCategoryName" maxlength="60" required></label>
+      <label>Ordem<input id="editCategorySort" type="number" step="1" value="0"></label>
+      <label class="check"><input id="editCategoryActive" type="checkbox" checked> Categoria ativa</label>
+      <div class="modal-actions"><button type="button" id="cancelCategoryBtn" class="button secondary">Cancelar</button><button class="button primary" type="submit">Salvar</button></div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
